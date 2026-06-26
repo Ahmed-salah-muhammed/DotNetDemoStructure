@@ -1,0 +1,32 @@
+﻿@model TraineeStatusViewModel
+
+@{
+    ViewData["Title"] = "Trainee Result";
+}
+
+<div class="container mt-5 text-center">
+    <h2>Trainee Course Result</h2>
+    <hr />
+
+    <div class="card mx-auto shadow-sm" style="width: 25rem;">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Trainee Name: @Model.TraineeName</h5>
+
+            <h6 class="card-subtitle mb-4 text-muted">Course: @Model.CourseName</h6>
+
+            <hr />
+
+            <p class="card-text fs-4 mb-1">
+                Your Grade: <strong class="text-dark">@Model.Grade</strong>
+            </p>
+
+            <p class="card-text text-muted small mb-4">
+                (Passing Grade: @Model.minGrade)
+            </p>
+
+            <span class="badge bg-@Model.Color p-3 fs-5 w-100 shadow-sm">
+                @Model.Status
+            </span>
+        </div>
+    </div>
+</div>

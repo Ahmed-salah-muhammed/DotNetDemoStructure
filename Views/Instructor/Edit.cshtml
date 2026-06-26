@@ -1,0 +1,53 @@
+﻿@model addnewinsmodelview
+@{
+    ViewData["Title"] = "Edit Instructor";
+}
+
+<h1>Edit Instructor</h1>
+
+<form method="post" asp-action="SaveEdits" asp-controller="Instructor">
+
+    <input type="hidden" asp-for="InstructorId" />
+
+    <div class="p-2">
+        <label asp-for="instName">Name</label>
+        <input type="text" asp-for="instName" class="form-control p-1" required />
+    </div>
+
+    <div class="p-2">
+        <label asp-for="instSalary">Salary</label>
+        <input type="number" asp-for="instSalary" step="0.01" class="form-control p-1" required />
+    </div>
+
+    <div class="p-2">
+        <label asp-for="instAddress">Address</label>
+        <input type="text" asp-for="instAddress" class="form-control p-1" required />
+    </div>
+
+    <div class="p-2">
+        <label asp-for="DepartmentId">Department</label>
+        <select asp-for="DepartmentId" class="form-select">
+            <option value="">---Select Department---</option>
+            @foreach (var deptItem in Model.Department)
+            {
+                <option value="@deptItem.DepartmentId">@deptItem.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="p-2">
+        <label asp-for="CourseId">Course</label>
+        <select asp-for="CourseId" class="form-select">
+            <option value="">---Select Course---</option>
+            @foreach (var corsItem in Model.Courses)
+            {
+                <option value="@corsItem.CourseId">@corsItem.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="pt-3">
+        <input type="submit" value="Save Changes" class="btn btn-primary" />
+        <a asp-action="Index" asp-controller="Instructor" class="btn btn-secondary">Back to List</a>
+    </div>
+</form>

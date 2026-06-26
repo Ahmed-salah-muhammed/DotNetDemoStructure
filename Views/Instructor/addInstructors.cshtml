@@ -1,0 +1,43 @@
+﻿@model addnewinsmodelview
+
+<h2>Add new instructor</h2>
+
+
+@* <form class="form" method="POST" action="/Instructor/addToDB" enctype="multipart/form-data"> *@
+<form method="POST" asp-action="addToDB" asp-controller="Instructor" enctype="multipart/form-data">
+    <div>
+        <label for="instName" class="form-label fw-medium ">Name</label>
+        <input class="form-control" id="instName" value="@Model?.instName" name="instName" type="text">
+    </div>
+    <div>
+        <label for="instSalary" class="form-label fw-medium ">Salary</label>
+        <input class="form-control" id="instSalary" value="@Model?.instSalary" name="instSalary" type="number">
+    </div>
+    <div>
+        <label for="instAddress" class="form-label fw-medium ">Address</label>
+        <input class="form-control" id="instAddress" value="@Model?.instAddress" name="instAddress" type="text">
+    </div>
+    <div>
+        <label class="form-label" for="clientFile">Instructor Photo</label>
+        <input class="form-control" id="clientFile" name="clientFile" type="file" accept="image/*" required>
+    </div>
+
+    <label for="Department" class="form-label fw-medium ">Department</label>
+    <select class="form-control"  asp-for="DepartmentId">
+        @foreach(Department dept in @Model.Department)
+            {
+            <option id="Department" value="@dept.DepartmentId">@dept.Name</option>
+            }
+    </select>
+    <label for="CourseId" class="form-label fw-medium ">Course</label>
+    <select class="form-control" asp-for="CourseId">
+        @foreach (Course cors in @Model.Courses)
+            {
+            <option id="CourseId" value="@cors.CourseId">@cors.Name</option>
+            }
+    </select>
+    <span>
+        <button class="btn btn-primary mt-2" style="width: 200px"  type="submit">Submit</button>
+        <a href="/Instructor/Index"  class="btn btn-outline-primary mt-2">Back to list</a>
+    </span>
+</form>

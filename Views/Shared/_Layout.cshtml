@@ -1,0 +1,176 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    string Active(string c) => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    string ActiveAction(string c, string a)
+        => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(action, a, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITISystem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ITISystem.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-iti sticky-top" id="mainNavbar">
+            <div class="container d-flex align-items-center">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index" class="w-50">
+                    <img src="/Images/ColoredLogo.svg" alt="ITI Logo" class="w-75" />
+                    <span class="brand-text">
+                        <span class="main">ITI System</span>
+                        <span class="sub">Management Portal</span>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNav" aria-controls="mainNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door-fill"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @Active("Instructor")" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-badge-fill"></i>
+                                <span>Instructors</span>
+                                <i class="bi bi-chevron-down dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item @ActiveAction("Instructor", "Index")"
+                                       asp-controller="Instructor" asp-action="Index">
+                                        <i class="bi bi-diagram-3-fill"></i>
+                                        Instructors &amp; Departments
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item @ActiveAction("Instructor", "addInstructors")"
+                                       asp-controller="Instructor" asp-action="addInstructors">
+                                        <i class="bi bi-person-plus-fill"></i>
+                                        Add Instructor
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @Active("Course")" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                                <span>Courses</span>
+                                <i class="bi bi-chevron-down dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item @ActiveAction("Course", "AllCourses")"
+                                       asp-controller="Course" asp-action="AllCourses">
+                                        <i class="bi bi-book-half"></i>
+                                        All Courses
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item @ActiveAction("Course", "AddCourse")"
+                                       asp-controller="Course" asp-action="AddCourse">
+                                        <i class="bi bi-plus-circle-fill"></i>
+                                        Add Course
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveAction("Home", "Privacy")" asp-controller="Home" asp-action="Privacy">
+                                <i class="bi bi-shield-lock-fill"></i>
+                                <span>Privacy</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main role="main" class="flex-fill">
+        <div class="container content-wrapper py-4">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer-iti">
+        <div class="container">
+            <span class="footer-copy">
+                &copy; @DateTime.Now.Year
+                <span class="accent">ITI System</span> — 9-Month GIS Track
+            </span>
+            <div class="footer-links">
+                <a asp-controller="Home" asp-action="Privacy">
+                    <i class="bi bi-shield-check"></i> Privacy
+                </a>
+                <a href="https://iti.gov.eg" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> ITI Website
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ SCRIPTS ═══════════ -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        (function () {
+        const navbar = document.getElementById('mainNavbar');
+
+        window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.pageYOffset > 20);
+        }, { passive: true });
+
+        const navCollapse = document.getElementById('mainNav');
+
+        document.querySelectorAll('#mainNav .nav-link:not(.dropdown-toggle), #mainNav .dropdown-item')
+        .forEach(el => el.addEventListener('click', () => {
+        const c = bootstrap.Collapse.getInstance(navCollapse);
+        if (c) c.hide();
+        }));
+        })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

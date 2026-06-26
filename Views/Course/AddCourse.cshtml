@@ -1,0 +1,60 @@
+﻿@model addNewCoursesViewModel
+@{
+    ViewData["Title"] = "AddCourse";
+    Layout = "_layout";
+    SelectList deptOption = new SelectList(Model.Department, "DepartmentId", "Name");
+}
+
+<h1>Add Course</h1>
+
+<form method="post" asp-action="saveToDB" asp-controller="Course">
+    <div asp-validation-summary="All"></div>
+    <div class="p-2">
+        <label asp-for="corsName"></label>
+        <input asp-for="corsName" class="form-check form-control p-1" />
+        <span asp-validation-for="corsName" class="text-danger"></span>
+    </div>
+
+    <div class="p-2">
+        <label asp-for="corsDegree"></label>
+        <input asp-for="corsDegree" class="form-check form-control p-1" />
+        <span asp-validation-for="corsDegree" class="text-danger"></span>
+    </div>
+
+    <div class="p-2">
+        <label asp-for="corsMinDegree"></label>
+        <input asp-for="corsMinDegree" class="form-check form-control p-1" />
+        <span asp-validation-for="corsMinDegree" class="text-danger"></span>
+    </div>
+    <div class="p-2">
+        <label asp-for="corsHours"></label>
+        <input asp-for="corsHours" class="form-check form-control p-1" />
+        <span asp-validation-for="corsHours" class="text-danger"></span>
+    </div>
+
+    <div class="p-2">
+        <label asp-for="DepartmentId"></label>
+        <select asp-for="DepartmentId" class="form form-control" asp-items="deptOption">
+            <option value="">---Select Department---</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="p-2">
+        <label asp-for="InstructorId"></label>
+        <select asp-for="InstructorId" class="form form-control"
+                asp-items="@(new SelectList(Model.Instructors, "InstructorId", "Name"))">
+            <option value="">---Select Instructor---</option>
+        </select>
+        <span asp-validation-for="InstructorId" class="text-danger"></span>
+    </div>
+    <span class="pt-3">
+        <input type="submit" value="Save" class="btn btn-primary mt-2" style="width: 200px" />
+        <a asp-controller="Course" asp-action="AllCourses" class="btn btn-secondary mt-2">Back to List</a>
+    </span>
+    <br />
+</form>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>

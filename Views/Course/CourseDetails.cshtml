@@ -1,0 +1,20 @@
+﻿@model Course
+
+@{
+    ViewData["Title"] = "CourseDetails";
+}
+
+<h1>Course Details</h1>
+
+
+<h2>@Model.Name</h2>
+
+<table class="table table-bordered w-50">
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>Hours</th><td>@Model.Hours</td></tr>
+    <tr><th>Degree</th><td>@Model.Degree</td></tr>
+    <tr><th>Min Degree</th><td>@Model.MinDegree</td></tr>
+    <tr><th>Department Name</th><td>@(Model.Department?.Name ?? "—")</td></tr>
+</table>
+
+<a asp-action="AllCourses" class="btn btn-secondary mt-2">Back to Courses</a>

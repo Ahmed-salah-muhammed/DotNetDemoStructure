@@ -1,0 +1,52 @@
+﻿@model List<Course>
+@{
+    ViewData["Title"] = "AllCourses";
+}
+
+<h1>All Courses</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="AddCourse" asp-controller="Course" class="btn btn-primary">Add Course</a>
+
+    <form asp-action="AllCourses" asp-controller="Course" method="get" class="form-inline d-flex gap-2">
+        <input type="text"
+               name="searchString"
+               value="@ViewData["CurrentFilter"]"
+               class="form-control"
+               placeholder="course name or Degree ..." />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+
+        @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"]?.ToString()))
+        {
+            <a asp-action="AllCourses" class="btn btn-outline-secondary">Clear</a>
+        }
+    </form>
+</div>
+
+<table class="table table-bordered table-active">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Course Name</th>
+            <th>Hours</th>
+            <th>Degree</th>
+            <th>MinDegree</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Course item in Model)
+        {
+            <tr>
+                <td>@item.CourseId</td>
+                <td>@item.Name</td>
+                <td>@item.Hours</td>
+                <td>@item.Degree</td>
+                <td>@item.MinDegree</td>
+                <td>
+                    <a asp-action="CourseDetails" asp-controller="course" asp-route-id="@item.CourseId" class="btn btn-primary">Course Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
